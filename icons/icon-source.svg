@@ -1,0 +1,23 @@
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8b6bff"/>
+      <stop offset="1" stop-color="#5b3df0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 배경 -->
+  <rect width="128" height="128" rx="26" fill="url(#bg)"/>
+
+  <!-- 기하학적 무늬: 겹쳐진 삼각형들이 위쪽 화살표(내보내기)를 암시 -->
+  <g fill-opacity="0.95">
+    <polygon points="64,20 96,58 32,58" fill="#ffffff" fill-opacity="0.95"/>
+    <polygon points="64,34 84,58 44,58" fill="#c9bbff"/>
+    <rect x="46" y="58" width="36" height="34" rx="6" fill="#ffffff"/>
+    <polygon points="46,58 82,58 64,80" fill="#c9bbff"/>
+  </g>
+
+  <!-- 하단 보조 삼각형 장식 -->
+  <polygon points="18,108 34,84 50,108" fill="#ffffff" fill-opacity="0.35"/>
+  <polygon points="78,108 94,84 110,108" fill="#ffffff" fill-opacity="0.35"/>
+</svg>

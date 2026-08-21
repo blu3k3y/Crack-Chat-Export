@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "[PK] Crack Exporter",
+  "version": "1.0.0",
+  "description": "크랙(crack.wrtn.ai) AI 캐릭터 채팅 대화를 TXT, HTML, JSON 파일로 내보냅니다.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["storage", "downloads", "activeTab"],
+  "host_permissions": [
+    "https://crack.wrtn.ai/*",
+    "https://*.wrtn.ai/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Crack Exporter",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": ["https://crack.wrtn.ai/*"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["injected.js"],
+      "matches": ["https://crack.wrtn.ai/*"]
+    }
+  ]
+}

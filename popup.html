@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<title>크랙 대화 내보내기</title>
+<link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <h1>크랙 대화 내보내기</h1>
+
+  <div class="status-box">
+    <div class="row">
+      <span>캡처된 메시지</span>
+      <strong id="count">0</strong>
+    </div>
+    <p id="status" class="status-text">crack.wrtn.ai 페이지를 열고 대화를 몇 번 스크롤해 주세요.</p>
+  </div>
+
+  <button id="autoLoad" class="btn primary full">전체 불러오기 (자동 스크롤)</button>
+  <p class="hint">채팅창을 자동으로 계속 위로 스크롤하며 오래된 메시지까지 서버에서 모두 불러옵니다. 대화가 길면 시간이 걸릴 수 있어요. 팝업을 닫아도 계속 진행됩니다.</p>
+
+  <div class="actions">
+    <button id="refresh" class="btn secondary">새로고침</button>
+    <button id="scrapeDom" class="btn secondary">화면에서 직접 추출</button>
+  </div>
+
+  <button id="reverseOrder" class="btn secondary full">순서 뒤집기</button>
+  <p class="hint">기본값: 오래된 메시지 → 최신 메시지 순으로 저장됩니다. 저장 결과가 반대라면 이 버튼을 눌러보세요.</p>
+
+  <div class="export-group">
+    <button id="exportTxt" class="btn primary">TXT로 내보내기</button>
+    <button id="exportHtml" class="btn primary">HTML로 내보내기</button>
+    <button id="exportJson" class="btn primary">JSON으로 내보내기</button>
+  </div>
+
+  <button id="openOptions" class="link-btn">선택자 설정 (고급)</button>
+
+  <script src="popup.js"></script>
+</body>
+</html>

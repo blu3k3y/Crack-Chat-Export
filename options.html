@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<title>크랙 대화 내보내기 - 설정</title>
+<style>
+  body { font-family: -apple-system, "Malgun Gothic", sans-serif; max-width: 560px; margin: 32px auto; color: #1c1c1e; }
+  h1 { font-size: 18px; }
+  p.desc { color: #666; font-size: 13px; line-height: 1.5; }
+  label { display: block; font-size: 13px; font-weight: bold; margin-top: 16px; }
+  input[type="text"] { width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #ccc; border-radius: 6px; font-size: 13px; }
+  .hint { font-size: 12px; color: #888; margin-top: 4px; }
+  button { margin-top: 20px; padding: 8px 16px; background: #7c5cff; color: white; border: none; border-radius: 8px; cursor: pointer; }
+  #saved { margin-left: 10px; font-size: 12px; color: #1a9c4a; display: none; }
+  code { background: #f0f0f0; padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+  <h1>DOM 스캔 선택자 설정 (고급)</h1>
+  <p class="desc">
+    보통은 네트워크 캡처만으로 충분합니다. 만약 팝업에서 "화면에서 직접 추출"을 눌렀는데
+    메시지가 잘 안 잡히면, 크랙 페이지에서 개발자 도구(F12) → Elements 탭으로 대화 말풍선의
+    class 이름을 확인한 뒤 아래에 입력해 주세요.
+  </p>
+
+  <label for="container">메시지 컨테이너 선택자</label>
+  <input type="text" id="container" placeholder='예: [class*="message"], [class*="bubble"]' />
+  <p class="hint">각 메시지(말풍선) 하나하나를 감싸는 요소의 CSS 선택자입니다.</p>
+
+  <label for="userSelector">내 메시지 판별 선택자 (선택)</label>
+  <input type="text" id="userSelector" placeholder='예: [class*="user"], [class*="me"]' />
+  <p class="hint">이 선택자에 해당/포함되면 "나"의 메시지로 분류합니다.</p>
+
+  <label for="aiSelector">AI 메시지 판별 선택자 (선택)</label>
+  <input type="text" id="aiSelector" placeholder='예: [class*="ai"], [class*="character"]' />
+  <p class="hint">이 선택자에 해당/포함되면 "AI"의 메시지로 분류합니다.</p>
+
+  <hr style="margin:24px 0;border:none;border-top:1px solid #eee;">
+
+  <h1>내보내기 HTML 색상</h1>
+  <p class="desc">TXT/JSON에는 영향 없고, HTML로 내보낼 때 말풍선 배경색에만 적용됩니다.</p>
+
+  <label for="userColor">내 말풍선 배경색</label>
+  <input type="color" id="userColor" value="#dbeafe" style="width:60px;height:32px;padding:2px;">
+
+  <label for="aiColor">AI 말풍선 배경색</label>
+  <input type="color" id="aiColor" value="#ffffff" style="width:60px;height:32px;padding:2px;">
+
+  <label for="fontFaceCss">웹폰트 CSS (@font-face)</label>
+  <textarea id="fontFaceCss" rows="7" placeholder="@font-face {
+  font-family: 'YeogiOttaeJalnan';
+  src: url('https://...') format('woff');
+  font-weight: normal;
+  font-display: swap;
+}" style="width:100%;padding:8px;border:1px solid #ccc;border-radius:6px;font-family:Consolas,monospace;font-size:12px;"></textarea>
+  <p class="hint">@font-face 코드를 통째로 붙여넣으면 내보낸 HTML에 그대로 삽입되고, 코드 안의 font-family 이름이 자동으로 인식되어 적용됩니다. 비워두면 기본 시스템 글꼴을 사용합니다.</p>
+
+  <button id="save">저장</button>
+  <span id="saved">저장됨 ✓</span>
+
+  <script src="options.js"></script>
+</body>
+</html>
